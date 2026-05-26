@@ -1,0 +1,319 @@
+
+Tạo giao diện bằng XAML
+→ nhập thông tin phòng
+→ chọn tầng nhà
+→ chọn loại phòng
+→ nhấn nút Thêm
+→ chương trình lấy dữ liệu từ TextBox, ComboBox, RadioButton
+→ tạo đối tượng Phong
+→ thêm vào List
+→ DataGrid cập nhật dữ liệu
+→ hiển thị danh sách phòng trên giao diện.
+=========================================================================================================
+
+1. Tạo giao diện WPF (XAML)
+Bước 1: Tạo cửa sổ chương trình
+
+→ Tạo MainWindow.xaml để làm giao diện quản lý phòng karaoke.
+→ Dùng Grid để chia bố cục màn hình thành nhiều hàng và cột giúp dễ sắp xếp control.
+
+Ví dụ:
+
+hàng chứa thông tin nhập liệu
+hàng chứa nút chức năng
+hàng chứa bảng dữ liệu
+
+Dùng:
+
+<Grid.RowDefinitions>
+
+để chia hàng.
+
+Dùng:
+
+<Grid.ColumnDefinitions>
+
+để chia cột.
+
+Bước 2: Tạo ComboBox chọn tầng nhà
+
+Dùng:
+
+<ComboBox>
+
+để người dùng chọn tầng nhà.
+
+Các lựa chọn:
+
+Tầng 1
+Tầng 2
+Tầng 3
+Tầng 4
+
+Mục đích:
+
+→ giúp người dùng chọn tầng thay vì nhập tay, tránh nhập sai dữ liệu.
+
+Ví dụ:
+
+<ComboBoxItem Content="Tầng 1"/>
+Bước 3: Tạo TextBox nhập dữ liệu
+
+Dùng:
+
+<TextBox>
+
+để nhập thông tin phòng.
+
+Bao gồm:
+
+txtmaphong → nhập mã phòng
+txttenphong → nhập tên phòng
+txtgiaphong → nhập giá phòng
+txtsucchua → nhập sức chứa tối đa
+
+Mục đích:
+
+→ cho người dùng nhập dữ liệu trước khi thêm vào hệ thống.
+
+Bước 4: Tạo RadioButton loại phòng
+
+Dùng:
+
+<RadioButton>
+
+để chọn loại phòng.
+
+Gồm:
+
+Phòng quạt
+Phòng máy lạnh
+
+Sử dụng:
+
+GroupName="LoaiPhong"
+
+để hai nút cùng nhóm.
+
+Kết quả:
+
+→ chỉ chọn được một loại phòng.
+
+Ví dụ:
+
+<RadioButton Content="Phòng quạt"
+             GroupName="LoaiPhong"/>
+Bước 5: Tạo nút chức năng
+
+Dùng:
+
+<Button>
+
+để thực hiện thao tác quản lý.
+
+Bao gồm:
+
+Thêm
+Xóa
+Sửa
+Lưu
+
+Ví dụ:
+
+<Button Content="Thêm"/>
+
+Mục đích:
+
+→ cho phép người dùng thao tác dữ liệu.
+
+Bước 6: Tạo bảng hiển thị dữ liệu
+
+Dùng:
+
+<DataGrid>
+
+để hiển thị danh sách phòng karaoke.
+
+Tạo các cột:
+
+Mã phòng
+Tên phòng
+Sức chứa
+Giá phòng
+Tên tầng
+
+Ví dụ:
+
+<DataGridTextColumn Header="Mã phòng"
+                    Binding="{Binding MaPhong}"/>
+
+Ý nghĩa:
+
+Header → tên cột hiển thị
+Binding → dữ liệu lấy từ đối tượng Phong
+
+Mục đích:
+
+→ hiển thị dữ liệu sau khi người dùng nhập.
+
+2. Xử lý chương trình bằng C# (MainWindow.xaml.cs)
+Bước 1: Tạo class Phong
+
+Tạo file:
+
+Phong.cs
+
+Mục đích:
+
+→ lưu thông tin của một phòng karaoke.
+
+Khai báo:
+
+mã phòng
+tên phòng
+sức chứa
+giá phòng
+tên tầng
+
+Ví dụ:
+
+public string MaPhong { get; set; }
+
+get; set;
+
+giúp đọc và ghi dữ liệu.
+
+Bước 2: Tạo danh sách dữ liệu
+
+Khai báo:
+
+List<Phong> dsPhong = new List<Phong>();
+
+Mục đích:
+
+→ lưu nhiều phòng karaoke.
+
+Ý nghĩa:
+
+List = danh sách dữ liệu
+Phong = kiểu dữ liệu của từng phần tử
+Bước 3: Liên kết DataGrid với danh sách
+
+Trong:
+
+MainWindow()
+
+thực hiện:
+
+dgPhong.ItemsSource = dsPhong;
+
+Mục đích:
+
+→ gắn DataGrid với danh sách phòng.
+
+Kết quả:
+
+→ dữ liệu trong List sẽ hiển thị lên bảng.
+
+Bước 4: Gắn sự kiện nút Thêm
+
+Trong giao diện:
+
+Click="btnThem_Click"
+
+Ý nghĩa:
+
+→ khi nhấn nút Thêm chương trình sẽ gọi hàm xử lý.
+
+Bước 5: Viết hàm xử lý thêm dữ liệu
+
+Tạo hàm:
+
+private void btnThem_Click(object sender, RoutedEventArgs e)
+
+Mục đích:
+
+→ xử lý khi người dùng bấm nút Thêm.
+
+Bước 6: Kiểm tra loại phòng
+
+Dùng:
+
+if (rdoQuat.IsChecked == true)
+
+để kiểm tra radio button.
+
+Nếu chọn:
+
+Phòng quạt → lưu “Phòng quạt”
+Phòng máy lạnh → lưu “Phòng máy lạnh”
+
+Mục đích:
+
+→ xác định loại phòng người dùng chọn.
+
+Bước 7: Tạo đối tượng phòng mới
+
+Dùng:
+
+Phong p = new Phong();
+
+Mục đích:
+
+→ tạo một phòng mới để chứa dữ liệu vừa nhập.
+
+Bước 8: Lấy dữ liệu từ giao diện
+
+Ví dụ:
+
+p.MaPhong = txtmaphong.Text;
+
+Ý nghĩa:
+
+→ lấy dữ liệu người dùng nhập từ TextBox.
+
+Tương tự:
+
+tên phòng
+giá phòng
+sức chứa
+Bước 9: Lấy tầng nhà từ ComboBox
+
+Dùng:
+
+p.TenTang = txttangnha.Text;
+
+Mục đích:
+
+→ lấy tầng người dùng đã chọn.
+
+Bước 10: Thêm dữ liệu vào danh sách
+
+Dùng:
+
+dsPhong.Add(p);
+
+Mục đích:
+
+→ thêm phòng vừa tạo vào danh sách.
+
+Bước 11: Cập nhật DataGrid
+
+Dùng:
+
+dgPhong.Items.Refresh();
+
+Mục đích:
+
+→ tải lại bảng để hiển thị dữ liệu mới.
+
+Bước 12: Thông báo thành công
+
+Dùng:
+
+MessageBox.Show("Thêm thành công");
+
+Mục đích:
+
+→ báo cho người dùng biết dữ liệu đã được thêm.
+

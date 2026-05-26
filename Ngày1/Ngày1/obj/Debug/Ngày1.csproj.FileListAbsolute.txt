@@ -1,0 +1,16 @@
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.csproj.AssemblyReference.cache
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\App.g.cs
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1_MarkupCompile.cache
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\bin\Debug\Ngày1.exe.config
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\bin\Debug\Ngày1.exe
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\bin\Debug\Ngày1.pdb
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\MainWindow.g.cs
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1_MarkupCompile.lref
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\MainWindow.baml
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.g.resources
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.Properties.Resources.resources
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.csproj.GenerateResource.cache
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.csproj.CoreCompileInputs.cache
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.exe
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.pdb
+C:\Users\HOANG\Downloads\học cnn ktra\Ngày1\Ngày1\obj\Debug\Ngày1.exe.config
